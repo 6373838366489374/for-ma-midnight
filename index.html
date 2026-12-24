@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta property="og:type" content="website">
-<meta property="og:title" content="for my midnight 🌙">
-<meta property="og:description" content="a little universe, made just for you. happy birthday, midnight 🤍">
+<meta property="og:title" content="for my midnight. 🌙">
+<meta property="og:description" content="a little universe, made just for you. happy birthday, midnight. 🤍">
 <meta property="og:image" content="https://for-ma-midnight.nishantkumar7049.workers.dev/preview.png">
 <meta property="og:url" content="https://for-ma-midnight.nishantkumar7049.workers.dev/">
 <meta name="twitter:card" content="summary_large_image">
@@ -77,6 +77,15 @@ button:hover{transform:translateY(-3px);box-shadow:0 0 28px #9d8cffaa}
 #fx{z-index:4}
 #finale h2{animation:beat .8s ease-in-out infinite alternate}
 @keyframes beat{to{transform:scale(1.06)}}
+#cover{display:block;width:220px;height:220px;object-fit:cover;border-radius:22px;box-shadow:0 0 40px #9d8cff88;animation:float 6s ease-in-out infinite alternate}
+#player{width:min(100%,420px);height:352px;border:0;border-radius:12px}
+#code{font:600 1.6rem 'Chakra Petch',system-ui,sans-serif;width:8ch;text-align:center;letter-spacing:.3em;background:#141b4a;color:var(--ink);border:1px solid #9ff0ff88;border-radius:14px;padding:10px}
+#code.bad{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+#lock[hidden],#secret[hidden]{display:none}
+#secret{display:flex;flex-direction:column;align-items:center;gap:16px;animation:rise .6s ease}
+.drop{position:fixed;top:-50px;z-index:6;font-size:28px;pointer-events:none;animation:drop 3s linear forwards}
+@keyframes drop{to{transform:translateY(115vh) rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -108,11 +117,28 @@ button:hover{transform:translateY(-3px);box-shadow:0 0 28px #9d8cffaa}
 somewhere between random talks n stupid jokes, u became my favourite part of so many days. time's gonna do its thing n we might not stay these exact versions of us, so i wanted one place where this version stays. where u're still my midnight n i'm still annoying u. come back whenever u miss it 🤍</p>
 <button onclick="this.textContent='hug delivered 🫂 HUGEEE squishy hug, so tight u cant escapeee';for(let k=0;k<30;k++)shots.push({x:Math.random()*c.width*.7,y:Math.random()*c.height*.6,life:1})">tap for a hug</button>
 </section>
+<section id="vault">
+<h2>top secret 🔒</h2>
+<div id="lock">
+<p id="msg" aria-live="polite">enter the code. u know it.</p>
+<input id="code" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="4 digit code">
+</div>
+<div id="secret" hidden>
+<h2>official annoying bestie contract 📜</h2>
+<p style="max-width:32ch;margin:0;white-space:pre-line">by opening this, u legally agree to:
+reply to my 2am nonsense
+share ur fries (the good ones)
+laugh at all my bad jokes
+never ever block me</p>
+<div style="display:flex;gap:16px"><button id="yes">i agree</button><button id="no">no</button></div>
+<p id="verdict" aria-live="polite"></p>
+</div>
+</section>
 <section id="finale">
 <h2 style="font-size:clamp(1.8rem,8vw,3.4rem);line-height:1.15">HAPPYYY BDAYYY MIDNIGHTTT 🎂</h2>
 <p style="max-width:30ch;margin:0;font-size:1.25rem;white-space:pre-line">yes it's me again. no u can't skip this.
 ur officially one year older n STILL stuck with meee. condolences.
-i hope u eat too much cake, get spoiled rotten n laugh till u can't breathe.
+i hope u eat too much cake, get spoiled rotten n laugh till u can't breathe. n
 i hope u get too many hugs, too many snacks n wayyy too much attention.
 i hope ur pics come out too cute, ur nap runs too long n ur day feels too good to end 🤍</p>
 <button id="boom">more fireworksssss</button>
@@ -168,7 +194,6 @@ for(let n=1;n<=5;n++){
   };
   document.getElementById('candles').appendChild(b);
 }
-// paste one quote between each pair of quote marks
 const quotes=[
 "grow up, glow up, do ur thing. just don't outgrow me, i'm very clingy n non refundable",
 "i get scared of losin’ this sometimes, so stay, midnight. who else will i bother?",
@@ -243,6 +268,33 @@ function tick(){
 addEventListener('resize',fit);fit();
 btn.onclick=show;
 new IntersectionObserver(e=>{if(e[0].isIntersecting)show()},{threshold:.4}).observe(document.getElementById('finale'));
+})();
+</script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),code=$('code'),no=$('no');
+code.oninput=()=>{
+  if(code.value.length<4)return;
+  if(code.value==='2812'){$('lock').hidden=true;$('secret').hidden=false;return}
+  $('msg').textContent='nope. nice try, loser.';
+  code.value='';code.classList.add('bad');
+  setTimeout(()=>code.classList.remove('bad'),400);
+};
+const says=['nuh uh','try again','nope lol','not an option'];
+let n=0;
+function run(){no.textContent=says[n++%says.length];no.style.transform=`translate(${Math.random()*170-150}px,${Math.random()*140-70}px)`}
+no.onpointerenter=run;no.onclick=run;
+$('yes').onclick=()=>{
+  no.hidden=true;
+  $('verdict').textContent='signed! no refunds. ur stuck with me forever 🤡';
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  for(let k=0;k<45;k++){
+    const d=document.createElement('span');
+    d.className='drop';d.textContent=['🤡','🦆','🍟','✨','🫂','🎂'][k%6];
+    d.style.left=Math.random()*92+'vw';d.style.animationDelay=Math.random()*1.5+'s';
+    document.body.appendChild(d);setTimeout(()=>d.remove(),5000);
+  }
+};
 })();
 </script>
 </body>

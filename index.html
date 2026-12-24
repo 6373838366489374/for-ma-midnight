@@ -1,15 +1,16 @@
 <!doctype html>
 <html lang="en">
-<head> 
+<head>
 <meta property="og:type" content="website">
-<meta property="og:title" content="for my midnight. 🌙">
-<meta property="og:description" content="a little universe, made just for you. happy birthday, midnight. 🤍">
+<meta property="og:title" content="for my midnight 🌙">
+<meta property="og:description" content="a little universe, made just for you. happy birthday, midnight 🤍">
 <meta property="og:image" content="https://for-ma-midnight.nishantkumar7049.workers.dev/preview.png">
 <meta property="og:url" content="https://for-ma-midnight.nishantkumar7049.workers.dev/">
 <meta name="twitter:card" content="summary_large_image">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>for my midnight.</title> 
+<title>for my midnight.</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--sky:#070b24;--ink:#e8f0ff;--cyan:#6ee7ff;--violet:#9d8cff;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
@@ -28,7 +29,7 @@ h2{margin:0;font-size:1.8rem}
 #candles button{width:28px;height:80px;padding:0;border:0;border-radius:0;box-shadow:none;background:linear-gradient(transparent 30px,var(--violet) 30px) center/10px 100% no-repeat;position:relative}
 #candles button::before{content:'';position:absolute;left:7px;top:4px;width:14px;height:24px;border-radius:50% 50% 45% 45%;background:#ffd27a;box-shadow:0 0 18px #ffb347}
 #candles button.out::before{opacity:0}
-.cake{width:230px;height:80px;margin-top:-18px;border-radius:14px 14px 6px 6px;border-top:14px solid var(--cyan);background:#232b63}
+.cake{display:block;width:min(100%,300px);height:auto;flex-shrink:0;margin-top:-18px;overflow:visible;filter:drop-shadow(0 0 22px #9d8cff66)}
 #letter{max-width:34ch;border:1px solid var(--cyan);border-radius:8px;padding:20px;background:#0d1438}
 #letter[hidden]{display:none}
 #name{position:static;width:min(100%,420px);height:auto}
@@ -63,6 +64,19 @@ button:hover{transform:translateY(-3px);box-shadow:0 0 28px #9d8cffaa}
 @keyframes popin{from{opacity:0;transform:translateY(-50%) scale(.4)}}
 #cons button.on{animation:pulse 1.4s ease-out infinite}
 @keyframes pulse{from{box-shadow:0 0 0 0 #9ff0ff99}to{box-shadow:0 0 0 16px #9ff0ff00}}
+#candles{position:relative;z-index:1}
+#candles button{background:none}
+#candles button::after{content:'';position:absolute;left:9px;top:30px;bottom:-4px;width:10px;border-radius:4px;background:repeating-linear-gradient(45deg,#fff 0 4px,#ff9ecb 4px 8px)}
+#candles button:nth-child(even)::after{background:repeating-linear-gradient(45deg,#fff 0 4px,#8f7bff 4px 8px)}
+#candles button::before{animation:flicker .5s ease-in-out infinite alternate}
+@keyframes flicker{to{transform:scale(1.12,.9) rotate(4deg)}}
+.cake use{animation:twinkle 1.6s ease-in-out infinite alternate}
+.cake use:nth-of-type(odd){animation-delay:-1.6s}
+@keyframes twinkle{to{opacity:.3}}
+@media(prefers-reduced-motion:reduce){#candles button::before{animation:none}}
+#fx{z-index:4}
+#finale h2{animation:beat .8s ease-in-out infinite alternate}
+@keyframes beat{to{transform:scale(1.06)}}
 </style>
 </head>
 <body>
@@ -76,7 +90,7 @@ button:hover{transform:translateY(-3px);box-shadow:0 0 28px #9d8cffaa}
 </main>
 <section>
 <div id="candles"></div>
-<div class="cake"></div>
+<svg class="cake" viewBox="0 0 280 180" role="img" aria-label="A two-tier midnight birthday cake"><defs><path id="sp" d="M0-8Q1.5-1.5 8 0Q1.5 1.5 0 8Q-1.5 1.5-8 0Q-1.5-1.5 0-8Z"/></defs><ellipse cx="140" cy="168" rx="139" ry="10" fill="#9d8cff66"/><rect x="15" y="80" width="250" height="86" rx="14" fill="#232b63"/><path d="M15 100V94Q15 80 29 80H251Q265 80 265 94V100q-6 18-12.5 0t-12.5 0q-6 18-12.5 0t-12.5 0q-6 18-12.5 0t-12.5 0q-6 18-12.5 0t-12.5 0q-6 18-12.5 0t-12.5 0q-6 18-12.5 0t-12.5 0q-6 18-12.5 0t-12.5 0q-6 18-12.5 0t-12.5 0q-6 18-12.5 0t-12.5 0q-6 18-12.5 0t-12.5 0Z" fill="#c4b5ff"/><rect x="30" y="0" width="220" height="82" rx="14" fill="#35408f"/><path d="M30 22V14Q30 0 44 0H236Q250 0 250 14V22q-7 18-13.75 0t-13.75 0q-7 18-13.75 0t-13.75 0q-7 18-13.75 0t-13.75 0q-7 18-13.75 0t-13.75 0q-7 18-13.75 0t-13.75 0q-7 18-13.75 0t-13.75 0q-7 18-13.75 0t-13.75 0q-7 18-13.75 0t-13.75 0Z" fill="#9ff0ff"/><g stroke-width="3.5" stroke-linecap="round"><path d="M52 9l6 3" stroke="#ff6fae"/><path d="M82 14l3 -6" stroke="#5b4bd6"/><path d="M112 7l6 2" stroke="#e8930c"/><path d="M144 13l5 -4" stroke="#ff6fae"/><path d="M176 8l6 3" stroke="#5b4bd6"/><path d="M206 13l2 -6" stroke="#e8930c"/><path d="M230 8l5 3" stroke="#ff6fae"/><path d="M40 90l6 2" stroke="#fff"/><path d="M98 88l4 -5" stroke="#ff6fae"/><path d="M182 89l6 2" stroke="#fff"/><path d="M238 91l4 -5" stroke="#e8930c"/></g><path d="M36 74H244M22 158H258" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 13"/><text x="140" y="60" text-anchor="middle" fill="#fff" font-family="Chakra Petch,system-ui,sans-serif" font-size="22" font-weight="600">midnight</text><path d="M135 112A20 20 0 1 0 149 144A22 22 0 0 1 135 112Z" fill="#ffe9a8"/><use href="#sp" transform="translate(64 53) scale(1)" fill="#ffe9a8"/><use href="#sp" transform="translate(216 53) scale(1)" fill="#ffe9a8"/><use href="#sp" transform="translate(48 128) scale(1)" fill="#9ff0ff"/><use href="#sp" transform="translate(88 142) scale(0.7)" fill="#ff9ecb"/><use href="#sp" transform="translate(162 120) scale(0.7)" fill="#fff"/><use href="#sp" transform="translate(192 138) scale(1)" fill="#ff9ecb"/><use href="#sp" transform="translate(232 124) scale(1)" fill="#9ff0ff"/></svg>
 <p id="left" aria-live="polite">make a wish, then tap each flame.</p>
 <canvas id="name" width="420" height="110" role="img" aria-label="Midnight, written in stars" hidden></canvas>
 <div id="letter" hidden>
@@ -94,13 +108,14 @@ button:hover{transform:translateY(-3px);box-shadow:0 0 28px #9d8cffaa}
 somewhere between random talks n stupid jokes, u became my favourite part of so many days. time's gonna do its thing n we might not stay these exact versions of us, so i wanted one place where this version stays. where u're still my midnight n i'm still annoying u. come back whenever u miss it 🤍</p>
 <button onclick="this.textContent='hug delivered 🫂 HUGEEE squishy hug, so tight u cant escapeee';for(let k=0;k<30;k++)shots.push({x:Math.random()*c.width*.7,y:Math.random()*c.height*.6,life:1})">tap for a hug</button>
 </section>
-<section>
+<section id="finale">
 <h2 style="font-size:clamp(1.8rem,8vw,3.4rem);line-height:1.15">HAPPYYY BDAYYY MIDNIGHTTT 🎂</h2>
 <p style="max-width:30ch;margin:0;font-size:1.25rem;white-space:pre-line">yes it's me again. no u can't skip this.
 ur officially one year older n STILL stuck with meee. condolences.
 i hope u eat too much cake, get spoiled rotten n laugh till u can't breathe.
 i hope u get too many hugs, too many snacks n wayyy too much attention.
 i hope ur pics come out too cute, ur nap runs too long n ur day feels too good to end 🤍</p>
+<button id="boom">more fireworksssss</button>
 </section>
 <script>
 const wishes=[
@@ -109,7 +124,8 @@ const wishes=[
 "i hope the little things you've been wishing for find their way to you.",
 "may you meet kinder days, softer mornings and a thousand unexpected good things.",
 "system update: still iconic. unfortunately, still my problem.",
-"if i had to find my bestie in another lifetime, i'd still look for you."];
+"if i had to find my bestie in another lifetime, i'd still look for you."
+];
 const c=document.getElementById('sky'),x=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let stars=[],shots=[],i=0;
 function size(){c.width=innerWidth;c.height=innerHeight;stars=Array.from({length:130},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.5+.3,p:Math.random()*6}))}
@@ -152,6 +168,7 @@ for(let n=1;n<=5;n++){
   };
   document.getElementById('candles').appendChild(b);
 }
+// paste one quote between each pair of quote marks
 const quotes=[
 "grow up, glow up, do ur thing. just don't outgrow me, i'm very clingy n non refundable",
 "i get scared of losin’ this sometimes, so stay, midnight. who else will i bother?",
@@ -185,6 +202,48 @@ spots.forEach((p,k)=>{
   cons.appendChild(b);
 });
 addEventListener('resize',size);size();requestAnimationFrame(draw);
+</script>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script>
+(()=>{
+const f=document.getElementById('fx'),g=f.getContext('2d'),btn=document.getElementById('boom');
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){btn.hidden=true;return}
+const colors=['#6ee7ff','#c4b5ff','#ff9ecb','#ffe9a8','#ffffff'],pick=()=>colors[Math.random()*colors.length|0];
+let rockets=[],sparks=[],pops=[],timers=[],running=false;
+function fit(){f.width=innerWidth;f.height=innerHeight}
+function start(){if(!running){running=true;requestAnimationFrame(tick)}}
+function launch(){rockets.push({x:innerWidth*(.15+Math.random()*.7),y:innerHeight,to:innerHeight*(.12+Math.random()*.4),c:pick()});start()}
+function pop(){pops.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:8+Math.random()*16,c:pick(),a:0});start()}
+function show(){
+  timers.forEach(clearTimeout);timers=[];
+  for(let k=0;k<12;k++)timers.push(setTimeout(launch,k*450));
+  for(let k=0;k<40;k++)timers.push(setTimeout(pop,k*140));
+}
+function tick(){
+  g.clearRect(0,0,f.width,f.height);
+  for(const r of rockets){
+    r.y-=11;g.fillStyle=r.c;g.fillRect(r.x-1.5,r.y,3,16);
+    if(r.y<=r.to)for(let k=0;k<60;k++){const a=k/60*6.283,v=2+Math.random()*4;sparks.push({x:r.x,y:r.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,c:k%3?r.c:'#ffffff',l:1})}
+  }
+  rockets=rockets.filter(r=>r.y>r.to);
+  for(const s of sparks){
+    s.x+=s.vx;s.y+=s.vy;s.vx*=.97;s.vy=s.vy*.97+.05;s.l-=.014;
+    g.globalAlpha=Math.max(0,s.l);g.fillStyle=s.c;g.beginPath();g.arc(s.x,s.y,2.4,0,7);g.fill();
+  }
+  sparks=sparks.filter(s=>s.l>0);
+  g.globalAlpha=1;
+  for(const p of pops){
+    p.a+=.02;const k=Math.sin(p.a*Math.PI)*p.r,X=p.x,Y=p.y;
+    g.fillStyle=p.c;g.beginPath();g.moveTo(X,Y-k);
+    g.quadraticCurveTo(X,Y,X+k,Y);g.quadraticCurveTo(X,Y,X,Y+k);g.quadraticCurveTo(X,Y,X-k,Y);g.quadraticCurveTo(X,Y,X,Y-k);g.fill();
+  }
+  pops=pops.filter(p=>p.a<1);
+  if(rockets.length||sparks.length||pops.length)requestAnimationFrame(tick);else running=false;
+}
+addEventListener('resize',fit);fit();
+btn.onclick=show;
+new IntersectionObserver(e=>{if(e[0].isIntersecting)show()},{threshold:.4}).observe(document.getElementById('finale'));
+})();
 </script>
 </body>
 </html>
